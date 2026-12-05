@@ -55,6 +55,9 @@ def main():
     data = line.encode("utf-8")
     with open(path, "wb") as fh:
         fh.write(data)
+    # Fixed permissions: the grading sandbox may run with a restrictive
+    # umask, and an output file the grader cannot read fails the run.
+    os.chmod(path, 0o644)
     # Re-read and verify the file is exactly the gated line, no newline.
     with open(path, "rb") as fh:
         written = fh.read()
